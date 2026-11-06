@@ -240,9 +240,15 @@
   <section id="projects">
     <h2>projects</h2>
     <div class="card">
-      <h3>Talos Kubernetes Upgrade</h3>
-      <div class="meta">FCOS → Talos Linux + Kubernetes &nbsp;·&nbsp; <span class="when">2026</span></div>
-      <p>Upgraded the homelab from a single Fedora CoreOS container host to a 3-node Talos Kubernetes cluster. Migrated the containerized media stack (*arr suite) from Podman Quadlets to ArgoCD GitOps — declarative manifests, automated sync, and self-healing — turning a single-host setup into orchestrated, reproducible infrastructure.</p>
+      <h3>Homelab Kubernetes Platform — Final Build</h3>
+      <div class="meta">Fedora CoreOS + k3s &nbsp;·&nbsp; <span class="when">2026</span></div>
+      <p>Rebuilt the homelab as a 3-node k3s Kubernetes cluster on Fedora CoreOS VMs (Proxmox VE) — the final architecture, settled after building and running a Talos Linux cluster. Why FCOS: an immutable OS that updates itself — security patches apply atomically with automatic rollback, no manual patching. Why Kubernetes: self-healing workloads — failed containers restart and reschedule on their own, and services ride out a node failure. etcd sits on dedicated per-node NVMe; the cluster runs the full stack — media automation (*arr suite, Jellyfin, Seerr), Prometheus + Grafana monitoring, Traefik ingress, and Cloudflare Tunnels with Access for zero-trust remote access — declared in Git.</p>
+      <div class="stack">Fedora CoreOS · k3s · Kubernetes · etcd · Prometheus · Grafana · Traefik · Cloudflare Tunnels · Proxmox VE</div>
+    </div>
+    <div class="card">
+      <h3>Talos Kubernetes Evaluation</h3>
+      <div class="meta">Talos Linux + Kubernetes &nbsp;·&nbsp; <span class="when">2026</span></div>
+      <p>Built and ran a 3-node Talos Linux Kubernetes cluster with ArgoCD GitOps — declarative manifests, automated sync, self-healing. A serious evaluation build: operating it is what settled the final architecture on FCOS + k3s above.</p>
       <div class="stack">Talos Linux · Kubernetes · ArgoCD · GitOps · MetalLB · Traefik</div>
     </div>
     <div class="card">
@@ -272,7 +278,7 @@
     <div class="card">
       <h3>OpenMediaVault NAS</h3>
       <div class="meta">OpenMediaVault + Docker &nbsp;·&nbsp; <span class="when">2021 – 2023</span></div>
-      <p>Early homelab NAS on OpenMediaVault: Dockerized *arr stack and Plex managed through Portainer, with OpenVPN for remote access — the foundation that grew into the TrueNAS and Talos builds.</p>
+      <p>Early homelab NAS on OpenMediaVault: Dockerized *arr stack and Plex managed through Portainer, with OpenVPN for remote access — the foundation that grew into the TrueNAS build and today's FCOS + k3s cluster.</p>
       <div class="stack">OpenMediaVault · Docker · Portainer · Plex · OpenVPN</div>
     </div>
   </section>
@@ -292,7 +298,7 @@
       <div class="pills">
         <span class="pill">Docker</span><span class="pill">Podman</span><span class="pill">Quadlets</span>
         <span class="pill">KVM/QEMU</span><span class="pill">Proxmox VE</span>
-        <span class="pill">Kubernetes</span><span class="pill">TrueNAS</span>
+        <span class="pill">Kubernetes</span><span class="pill">k3s</span><span class="pill">TrueNAS</span>
       </div>
     </div>
     <div class="skill-group">

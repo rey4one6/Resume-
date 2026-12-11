@@ -159,21 +159,6 @@
   footer{border-top:1px solid var(--border);padding:30px 0 46px;color:var(--faint);
     font-size:14px;text-align:center;font-family:var(--mono)}
 
-
-  /* ---------- ask box ---------- */
-  .ask-row{display:flex;gap:10px;margin-top:14px}
-  .ask-row input{flex:1;min-width:0;background:var(--bg3);border:1px solid var(--border);
-    border-radius:8px;color:var(--fg);font:inherit;font-size:15px;padding:10px 14px}
-  .ask-row input::placeholder{color:var(--faint)}
-  .ask-row .btn{flex:none;cursor:pointer;font-family:var(--sans)}
-  .ask-answer{margin-top:16px;background:var(--bg3);border:1px solid var(--border);
-    border-radius:var(--radius);padding:14px 18px}
-  .ask-answer .k{font-family:var(--mono);font-size:11.5px;letter-spacing:1.5px;
-    text-transform:uppercase;color:var(--green);margin-bottom:6px}
-  .ask-answer p{color:var(--fg);font-size:15.5px;white-space:pre-wrap}
-  .ask-error{margin-top:12px;color:var(--orange);font-size:14.5px}
-  @media (max-width:600px){ .ask-row{flex-direction:column} }
-
   /* ---------- scroll fade (pure CSS, no JS) ---------- */
   @keyframes fade-up{
     from{opacity:0;transform:translateY(18px)}
@@ -217,7 +202,6 @@
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
       <a href="#education">Education</a>
-      <a href="#ask">Ask</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="theme-wrap">
@@ -363,23 +347,6 @@
     </div>
   </section>
 
-
-  <section id="ask">
-    <h2>ask about my experience</h2>
-    <div class="card">
-      <p style="margin-top:0">Ask about the trade years, the training, or the homelab builds. Answers come only from what is written on this page — nothing added.</p>
-      <div class="ask-row">
-        <input id="askInput" type="text" maxlength="300" placeholder="e.g. Why did he settle on Fedora CoreOS and k3s?" aria-label="Ask about my experience">
-        <button class="btn primary" id="askBtn" type="button">Ask</button>
-      </div>
-      <div class="ask-answer" id="askAnswer" hidden>
-        <div class="k">Answer</div>
-        <p id="askText"></p>
-      </div>
-      <p class="ask-error" id="askError" role="alert" hidden></p>
-    </div>
-  </section>
-
   <section id="contact">
     <h2>contact</h2>
     <div class="card">
@@ -451,58 +418,6 @@
   try { saved = localStorage.getItem(KEY); } catch (e) {}
   if (saved && THEMES.some(function(x){ return x.key === saved; })) apply(saved);
   else apply('kanagawa-dragon');
-})();
-</script>
-
-<script>
-/* Ask box — POSTs to /ask on this domain (a small Worker answers from
-   this page's own facts only). Follow-ups ride along as history. */
-(function(){
-  var input = document.getElementById('askInput');
-  var btn = document.getElementById('askBtn');
-  var box = document.getElementById('askAnswer');
-  var text = document.getElementById('askText');
-  var err = document.getElementById('askError');
-  var history = [];
-  var busy = false;
-
-  function fail(msg){
-    err.textContent = msg;
-    err.hidden = false;
-  }
-
-  function ask(){
-    var q = input.value.trim();
-    if (!q || busy) return;
-    busy = true;
-    btn.textContent = 'Thinking…';
-    btn.disabled = true;
-    err.hidden = true;
-    fetch('/ask', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ question: q, history: history })
-    }).then(function(res){
-      return res.json().then(function(body){ return { ok: res.ok, body: body }; });
-    }).then(function(r){
-      if (!r.ok) throw new Error(r.body.error || 'No answer came back.');
-      text.textContent = r.body.text;
-      box.hidden = false;
-      history.push({ role: 'user', content: q });
-      history.push({ role: 'assistant', content: r.body.text });
-      if (history.length > 8) history = history.slice(-8);
-      input.value = '';
-    }).catch(function(e){
-      fail(e.message || 'No answer came back — try again.');
-    }).finally(function(){
-      busy = false;
-      btn.textContent = 'Ask';
-      btn.disabled = false;
-    });
-  }
-
-  btn.addEventListener('click', ask);
-  input.addEventListener('keydown', function(e){ if (e.key === 'Enter') ask(); });
 })();
 </script>
 </body>

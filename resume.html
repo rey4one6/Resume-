@@ -30,7 +30,8 @@
   section{scroll-margin-top:90px}
 
   /* ---------- top bar ---------- */
-  header.top{position:sticky;top:0;z-index:50;background:#111;
+  header.top{position:sticky;top:0;z-index:50;background:rgba(17,17,17,.85);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
     display:flex;align-items:stretch;gap:6px;padding:10px 12px}
   .brand{background:#000;border-radius:6px;color:#fff;font-weight:900;
     font-size:19px;line-height:1.15;padding:8px 14px;text-decoration:none}
@@ -50,7 +51,7 @@
   /* ---------- hero ---------- */
   .hero{position:relative}
   .hero img{display:block;width:100%;height:min(72vh,640px);
-    object-fit:cover;object-position:center 38%;border-radius:0}
+    object-fit:cover;object-position:center 38%;border-radius:4px}
   .hero-card{position:absolute;left:28px;bottom:28px;
     background:rgba(255,255,255,.93);backdrop-filter:blur(6px);
     border-radius:10px;padding:26px 28px 24px;max-width:430px}

@@ -25,21 +25,21 @@
   .sheet{background:var(--sheet);max-width:1280px;margin:0 auto;
     box-shadow:0 1px 4px rgba(0,0,0,.18)}
   .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
-  .eyebrow{font-weight:900;font-size:12.5px;letter-spacing:.14em;
+  .eyebrow{font-weight:900;font-size:12.5px;letter-spacing:.08em;
     text-transform:uppercase;color:var(--ink)}
   section{scroll-margin-top:90px}
 
   /* ---------- top bar ---------- */
-  header.top{position:sticky;top:0;z-index:50;background:rgba(17,17,17,.85);
-    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-    display:flex;align-items:stretch;gap:6px;padding:10px 12px}
+  header.top{position:sticky;top:24px;z-index:50;background:transparent;
+    max-width:1180px;margin:24px auto 0;padding:0 28px;
+    display:flex;align-items:stretch;gap:8px}
   .brand{background:#000;border-radius:6px;color:#fff;font-weight:900;
     font-size:19px;line-height:1.15;padding:8px 14px;text-decoration:none}
-  nav.sections{flex:1;background:#1d1d1d;border-radius:6px;display:flex;
+  nav.sections{flex:1;background:rgba(29,29,29,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:6px;display:flex;
     align-items:center;justify-content:center;gap:26px;padding:0 16px}
-  nav.sections a{color:#fff;font-size:16px;font-weight:600;text-decoration:none}
+  nav.sections a{color:#fff;font-size:16px;font-weight:400;text-decoration:none}
   nav.sections a:hover{color:#cfcfcf}
-  .cta{background:#1d1d1d;border-radius:6px;color:#fff;font-weight:700;
+  .cta{background:#000;border-radius:6px;color:#fff;font-weight:700;
     font-size:15px;text-decoration:none;display:flex;align-items:center;padding:0 18px}
   .cta:hover,nav.sections a:hover{background:#2c2c2c}
   @media (max-width:900px){ nav.sections a.opt{display:none} }
@@ -52,9 +52,9 @@
   .hero{position:relative}
   .hero img{display:block;width:100%;height:min(72vh,640px);
     object-fit:cover;object-position:center 38%;border-radius:4px}
-  .hero-card{position:absolute;left:28px;bottom:28px;
+  .hero-card{position:absolute;left:max(28px, calc((100% - 1180px)/2 + 28px));bottom:28px;
     background:rgba(255,255,255,.93);backdrop-filter:blur(6px);
-    border-radius:10px;padding:26px 28px 24px;max-width:430px}
+    border-radius:8px;padding:26px 28px 24px;max-width:430px}
   .hero-card h1{font-family:var(--serif);font-weight:700;font-size:37px;
     line-height:1.08;color:var(--ink);margin:8px 0 10px}
   .hero-card p{font-size:16.5px;color:#3d3d3d}
@@ -68,7 +68,7 @@
 
   /* ---------- sections ---------- */
   .sec{padding:64px 0 6px}
-  .sec-head{border-top:1px solid #b9b9b9;padding-top:18px;margin-bottom:8px}
+  .sec-head{border-top:1px solid #a6a6a6;padding-top:18px;margin-bottom:8px}
   .sec-head h2{font-family:var(--serif);font-weight:700;font-size:31px;
     color:var(--ink);margin-top:6px}
   .summary{font-size:19px;line-height:1.5;max-width:860px;color:var(--body)}
@@ -108,8 +108,8 @@
   .credits{border-top:1px solid #333;margin-top:44px;padding-top:18px;
     font-size:13px;color:#8a8a8a;line-height:1.7}
   /* Gates-style footer panel (Reynold, Dec 23, 2026) */
-  footer.gfoot{background:transparent;padding:30px 0 12px}
-  .gpanel{background:#0a0a0a;border-radius:0 0 18px 18px;padding:56px 40px 34px}
+  footer.gfoot{background:transparent;padding:30px 0 34px}
+  .gpanel{background:#202329;border-radius:0 0 18px 18px;padding:56px 40px 34px}
   .gnav a{display:block;font-weight:900;font-size:clamp(30px,4.6vw,44px);
     color:#fff;text-decoration:none;line-height:1.25;padding:6px 0}
   .gnav a:hover{color:#cfcfcf}
@@ -119,6 +119,7 @@
     font-size:14px;color:#8a8a8a;line-height:1.7}
   .gsmall a{color:#bdbdbd;font-weight:700;text-decoration:none}
   .gcopy{margin-top:14px;font-size:13px;color:#8a8a8a}
+  @media (max-width:640px){ header.top{top:12px;margin-top:12px;padding:0 12px} }
   @media print{
     header.top,.foot-links{display:none}
     body{background:#fff}.sheet{box-shadow:none}

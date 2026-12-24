@@ -299,21 +299,79 @@
     
       /* static page: no horizontal pan (Dec 23, 2026) */
       html, body{ overflow-x:hidden; overflow-x:clip; }
+    
+      /* Gates bar, dropdown menu + ask search (Reynold, Dec 24, 2026) */
+      .gbarwrap{ position:sticky; top:0; z-index:60; }
+      .gbar{ position:relative; background:#000; height:64px;
+        display:flex; align-items:center; justify-content:space-between; padding:0 14px; }
+      .gname{ position:absolute; left:50%; transform:translateX(-50%);
+        font-family:var(--serif); font-weight:700; font-size:27px; color:#fff;
+        text-decoration:none; white-space:nowrap; letter-spacing:.01em; }
+      .gbtn{ background:none; border:0; cursor:pointer; width:46px; height:46px;
+        display:inline-flex; align-items:center; justify-content:center; border-radius:6px; }
+      .gbtn:hover{ background:#222; }
+      .gbtn svg{ width:26px; height:26px; stroke:#fff; fill:none; stroke-width:2; stroke-linecap:square; }
+      .gmenu{ background:#101010; border-top:1px solid #2b2b2b; }
+      .gmenu a{ display:flex; align-items:center; justify-content:space-between;
+        padding:15px 28px; color:#fff; text-decoration:none;
+        font-family:var(--serif); font-weight:700; font-size:clamp(23px,3.2vw,30px);
+        border-top:1px solid #232323; }
+      .gmenu a:first-child{ border-top:0; }
+      .gmenu .turn{ color:#f97316; font-family:var(--sans); font-weight:700; font-size:22px;
+        display:inline-block; transition:transform .25s ease; }
+      .gmenu a:hover{ color:#f97316; }
+      .gmenu a:hover .turn{ transform:rotate(90deg); }
+      .gask{ background:#101010; border-top:1px solid #2b2b2b; padding:20px 28px 24px; }
+      .gask form{ display:flex; gap:10px; max-width:840px; margin:0 auto; }
+      .gask input{ flex:1; min-width:0; background:#1d1d1d; border:1px solid #3d3d3d;
+        border-radius:6px; color:#fff; font-family:var(--sans); font-size:16px; padding:12px 14px; }
+      .gask input::placeholder{ color:#9a9a9a; }
+      .gask button{ background:#f97316; border:0; border-radius:6px; color:#fff;
+        font-family:var(--sans); font-weight:700; font-size:16px; padding:12px 22px; cursor:pointer; }
+      .gask button:hover{ background:#d95f0e; }
+      .ganswer{ max-width:840px; margin:16px auto 0; color:#e9e9e9;
+        font-size:16.5px; line-height:1.6; white-space:pre-wrap; }
+      .ganswer:empty{ display:none; }
+      [id]{ scroll-margin-top:84px; }
+      @media (max-width:640px){
+        .gname{ font-size:23px; }
+        .gmenu a{ padding:14px 20px; }
+        .gask{ padding:16px 16px 20px; }
+      }
+      @media print{ .gbarwrap{ display:none; } }
     </style>
   </head>
   <body>
     <div class="sheet">
 
-      <header class="topbar">
-        <a class="brand" href="#top">Reynold<br />Broadie</a>
-        <nav class="nav" aria-label="Résumé sections">
-          <a href="#path">The Path</a>
-          <a href="#lab">The Lab</a>
-          <a class="optional" href="#trade">The Trade</a>
-          <a href="#tools">Toolkit</a>
-        </nav>
-        <a class="top-cta" href="#contact">Contact</a>
+      <div class="gbarwrap">
+      <header class="gbar">
+        <button class="gbtn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="gmenu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <a class="gname" href="/">R. Broadie</a>
+        <button class="gbtn" id="searchBtn" type="button" aria-label="Search - ask about my work" aria-expanded="false" aria-controls="gask">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.8-4.8"/></svg>
+        </button>
       </header>
+      <nav class="gmenu" id="gmenu" aria-label="Menu" hidden>
+        <a href="/resume">Resume <span class="turn" aria-hidden="true">&rarr;</span></a>
+        <a href="/">Cover Letter <span class="turn" aria-hidden="true">&rarr;</span></a>
+        <a href="/#path">The Path <span class="turn" aria-hidden="true">&rarr;</span></a>
+        <a href="/#lab">The Lab <span class="turn" aria-hidden="true">&rarr;</span></a>
+        <a href="/#trade">The Trade <span class="turn" aria-hidden="true">&rarr;</span></a>
+        <a href="/#tools">Toolkit <span class="turn" aria-hidden="true">&rarr;</span></a>
+        <a href="/#contact">Contact <span class="turn" aria-hidden="true">&rarr;</span></a>
+      </nav>
+      <div class="gask" id="gask" hidden>
+        <form id="askForm">
+          <input id="askInput" type="text" maxlength="300" autocomplete="off"
+            placeholder="Ask about my work - certifications, the trade, projects..." aria-label="Ask about Reynold's work" />
+          <button type="submit">Ask</button>
+        </form>
+        <div class="ganswer" id="askAnswer" aria-live="polite"></div>
+      </div>
+    </div>
 
       <main id="top">
         <!-- HERO -->
@@ -466,7 +524,6 @@
 
           <!-- TOOLKIT -->
           <section class="tools" id="tools">
-            <p class="eyebrow">Toolkit</p>
             <h2>Toolkit</h2>
             <div class="toolgrid">
               <section>
@@ -530,7 +587,7 @@
             <a href="#tools">Toolkit</a>
           </nav>
           <div class="gsocial">
-            <span aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></span>
+            <a href="https://www.credly.com/badges/4e244fda-2780-46eb-946a-acdcf0a979d8" target="_blank" rel="noopener" aria-label="CompTIA Security+ - verify on Credly"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.8292 11.7067v1.8524a.608.608 0 0 1-.6016-.6136v-1.2366a.5728.5728 0 0 0-1.1428 0v1.8502a.5988.5988 0 0 1-.5998-.5978v-1.2524a.5746.5746 0 0 0-1.1455 0v1.2431a.608.608 0 0 1-.5998.6071V11.709c.0097-.6352.5325-1.1422 1.1676-1.1325h.0013c.331-.0046.6486.1302.8754.3713a1.1752 1.1752 0 0 1 .868-.3713c.6372-.013 1.1642.493 1.1772 1.1303zm7.0156-2.2917v3.563a.597.597 0 0 0 .6006.5811v-3.563a.5969.5969 0 0 0-.6006-.5811zM24 13.5258c-.324.0269-.675-.0697-.8011-.3435l-.3185-.6852h-2.1306l-.3157.7037c-.1494.2785-.544.3667-.8476.3667l1.738-3.8063a.5292.5292 0 0 1 .4762-.3435.5367.5367 0 0 1 .481.3435L24 13.5258zm-1.3759-1.6182-.8059-1.7671-.8038 1.767h1.6097zm-19.166.6387a1.8463 1.8463 0 0 1-1.1817.4373c-.9312 0-1.6888-.6824-1.6888-1.5133s.7604-1.5058 1.6888-1.5058c.501.0002.98.2055 1.3257.5682a.5812.5812 0 0 0 .7417.0827c-.362-.7502-1.1763-1.2376-2.0693-1.2376C1.0212 9.3778 0 10.3164 0 11.4722c0 1.1558 1.0175 2.0953 2.2745 2.0953a2.3846 2.3846 0 0 0 1.2885-.3713c.2605-.162.4823-.379.6499-.636a.5886.5886 0 0 0-.7548-.0139zm11.43-2.539h1.2877v2.9512a.5904.5904 0 0 0 .5728.6006h.0278v-3.5518h1.284a.5941.5941 0 0 0 .5932-.5932h-4.3503a.5904.5904 0 0 0 .5848.5932zm-7.3108 2.0665c0 .8364-.726 1.4853-1.6507 1.4853-.9283 0-1.6505-.6498-1.6505-1.4853s.725-1.4947 1.6505-1.4947c.9256 0 1.6507.6583 1.6507 1.4947zm-.6007-.0028c0-.5004-.4641-.894-1.05-.894-.5876 0-1.0509.3927-1.0509.894 0 .5013.4643.8875 1.051.8875s1.05-.387 1.05-.8875zm6.7975-1.5002c-.9506 0-1.6395.6433-1.6395 1.5178v2.5335a.596.596 0 0 0 .6016-.5857v-1.9496c0-.6313.5162-.9172 1.038-.9172.5486 0 .9812.3982.9812.9051 0 .4874-.4326.8754-.9813.8754-.3686 0-.6452-.0928-.8132-.2785v.0056a.7503.7503 0 0 0-.0381.1068.596.596 0 0 0 .4112.7241c.1462.0314.2953.0463.4447.0446.8885 0 1.581-.6508 1.5736-1.4761a1.4647 1.4647 0 0 0-.4642-1.075 1.642 1.642 0 0 0-1.114-.4308z"/></svg></a>
             <a href="https://github.com/rey4one6" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
           </div>
           <div class="gsmall">
@@ -542,5 +599,30 @@
       </footer>
 
     </div>
+  <script>
+    (function(){
+      var menuBtn=document.getElementById('menuBtn'), searchBtn=document.getElementById('searchBtn'),
+          menu=document.getElementById('gmenu'), ask=document.getElementById('gask'),
+          form=document.getElementById('askForm'), input=document.getElementById('askInput'),
+          answer=document.getElementById('askAnswer');
+      function closeAll(){ menu.hidden=true; ask.hidden=true;
+        menuBtn.setAttribute('aria-expanded','false'); searchBtn.setAttribute('aria-expanded','false'); }
+      menuBtn.addEventListener('click',function(){ var open=menu.hidden; closeAll();
+        if(open){ menu.hidden=false; menuBtn.setAttribute('aria-expanded','true'); } });
+      searchBtn.addEventListener('click',function(){ var open=ask.hidden; closeAll();
+        if(open){ ask.hidden=false; searchBtn.setAttribute('aria-expanded','true'); input.focus(); } });
+      document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeAll(); });
+      menu.addEventListener('click',function(e){ if(e.target.closest('a')) closeAll(); });
+      form.addEventListener('submit',function(e){
+        e.preventDefault();
+        var q=input.value.trim(); if(!q) return;
+        answer.textContent='Thinking\u2026';
+        fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:q})})
+          .then(function(r){ return r.json(); })
+          .then(function(d){ answer.textContent=d.answer||'No answer came back \u2014 try reynold@rbroadie.ca.'; })
+          .catch(function(){ answer.textContent='The search could not be reached \u2014 try reynold@rbroadie.ca.'; });
+      });
+    })();
+    </script>
   </body>
 </html>

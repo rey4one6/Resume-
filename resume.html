@@ -279,7 +279,16 @@
       </section>
 
       <section class="sec" id="projects">
-        <div class="sec-head"><p class="eyebrow">Built in the homelab</p><h2>Projects</h2></div>
+        <div class="sec-head"><p class="eyebrow">Projects</p><h2>Built in the homelab</h2></div>
+        <div class="row">
+          <h3>Talos Kubernetes Platform</h3>
+          <p class="sub">Talos Linux + Kubernetes + Flux GitOps · 2026 – 2027</p>
+          <ul>
+            <li>Designed and built a five-node Kubernetes cluster on Talos Linux, split across two Proxmox hosts — API-managed only, no SSH and no shell on the nodes.</li>
+            <li>All services run under Flux GitOps: every change lands as a Git commit and reconciles itself onto the cluster.</li>
+            <li>Migrated the full home service stack off standalone container hosts onto the cluster, with etcd quorum, automated backups, and monitoring throughout.</li>
+          </ul>
+        </div>
         <div class="row">
           <h3>Existing Media Automation Stack</h3>
           <p class="sub">Ubuntu Server + Docker Compose · 2025 – 2026</p>
